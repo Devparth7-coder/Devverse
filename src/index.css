@@ -1,0 +1,161 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@700;800;900&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  --cyan: #00e5ff;
+  --violet: #a855f7;
+  --plasma: #ff3df2;
+  --lime: #8cff9b;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background:
+    radial-gradient(circle at 50% -20%, rgba(0, 229, 255, 0.18), transparent 32rem),
+    #05060f;
+  font-family: Inter, system-ui, sans-serif;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+canvas {
+  touch-action: none;
+}
+
+::selection {
+  background: rgba(0, 229, 255, 0.32);
+}
+
+@layer components {
+  .section-shell {
+    @apply relative min-h-screen px-5 py-24 sm:px-8 lg:px-16;
+  }
+
+  .section-grid {
+    @apply mx-auto grid w-full max-w-7xl gap-8 lg:grid-cols-[0.85fr_1.15fr] lg:items-center;
+  }
+
+  .eyebrow {
+    @apply mb-4 inline-flex rounded border border-cyan/30 bg-cyan/10 px-3 py-2 text-xs font-bold uppercase tracking-[0.28em] text-cyan;
+  }
+
+  .section-title {
+    @apply font-display text-4xl font-black leading-tight sm:text-5xl lg:text-6xl;
+  }
+
+  .glass-panel {
+    @apply border border-white/[0.12] bg-white/[0.07] shadow-panel backdrop-blur-2xl;
+  }
+
+  .btn-primary {
+    @apply rounded border border-cyan/50 bg-cyan px-5 py-3 text-sm font-black uppercase tracking-[0.12em] text-void shadow-neon transition duration-300 hover:-translate-y-1 hover:bg-white;
+  }
+
+  .btn-ghost {
+    @apply rounded border border-white/20 bg-white/10 px-5 py-3 text-sm font-bold uppercase tracking-[0.12em] text-white transition duration-300 hover:-translate-y-1 hover:border-plasma/70 hover:bg-plasma/[0.15];
+  }
+}
+
+.text-glow {
+  color: #fff;
+  text-shadow:
+    0 0 12px rgba(0, 229, 255, 0.95),
+    0 0 34px rgba(168, 85, 247, 0.72),
+    0 0 70px rgba(255, 61, 242, 0.36);
+}
+
+.grid-fade {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: linear-gradient(to bottom, transparent, black 18%, black 78%, transparent);
+}
+
+.scroll-pulse {
+  animation: scrollPulse 1.45s ease-in-out infinite;
+}
+
+@keyframes scrollPulse {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(220%);
+  }
+}
+
+.loading-ring {
+  animation: rotateRing 1.4s linear infinite;
+}
+
+@keyframes rotateRing {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.scanline::after {
+  background: linear-gradient(180deg, transparent, rgba(0, 229, 255, 0.28), transparent);
+  content: "";
+  height: 22%;
+  inset: 0;
+  position: absolute;
+  transform: translateY(-120%);
+  animation: scan 3.4s ease-in-out infinite;
+}
+
+@keyframes scan {
+  50% {
+    transform: translateY(440%);
+  }
+  100% {
+    transform: translateY(440%);
+  }
+}
+
+.cursor-glow {
+  background:
+    radial-gradient(circle, rgba(0, 229, 255, 0.34), transparent 34%),
+    radial-gradient(circle, rgba(255, 61, 242, 0.24), transparent 52%);
+  filter: blur(8px);
+  mix-blend-mode: screen;
+}
+
+.chat-scroll::-webkit-scrollbar,
+.thin-scroll::-webkit-scrollbar {
+  width: 7px;
+}
+
+.chat-scroll::-webkit-scrollbar-thumb,
+.thin-scroll::-webkit-scrollbar-thumb {
+  background: rgba(0, 229, 255, 0.42);
+  border-radius: 999px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.001ms !important;
+  }
+}
